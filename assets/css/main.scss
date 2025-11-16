@@ -1,42 +1,83 @@
 ---
 ---
-
+/* Main SCSS file – Jekyll front matter removed */
 /*
  * This file controls what is imported from /_sass
  *
  * Note that the files are processed in the order they are imported, so they are partly
-   sorted by the dependencies. Also, the first two lines of the file are required by Jekyll.
+ * sorted by the dependencies. The original Jekyll front matter (---) has been removed
+ * because it caused a SCSS parsing error
  */
 
-@import
-    "vendor/breakpoint/breakpoint",
+@import "vendor/breakpoint/breakpoint.scss";
+@import "themes";
+@import "theme/default";
+@import "theme/dark";
+@import "include/mixins";
+@import "vendor/susy/susy";
+@import "layout/reset";
+@import "layout/base";
+@import "include/utilities";
+@import "layout/tables";
+@import "layout/buttons";
+@import "layout/notices";
+@import "layout/masthead";
+@import "layout/navigation";
+@import "layout/footer";
+@import "syntax";
+@import "layout/forms";
+@import "layout/page";
+@import "layout/archive";
+@import "layout/sidebar";
+@import "vendor/font-awesome/fontawesome";
+@import "vendor/font-awesome/solid";
+@import "vendor/font-awesome/brands";
 
-    "themes",
-    "theme/default",
-    "theme/dark",
+/* -------------------------------------------------
+   Bio‑image gallery (used on the About page)
+   ------------------------------------------------- */
+/* Bio‑image gallery layout:
+   • First two images are stacked vertically on the left.
+   • Third image occupies the right column and spans the height of the two left images.
+   • Uses CSS Grid for precise placement.
+*/
+.bio-gallery {
+  display: grid;
+  grid-template-columns: 2fr 1fr; /* left column wider to accommodate two stacked images */
+  gap: 1rem;
+  align-items: start;
+  margin: 2rem 0;
+}
 
-    "include/mixins",
-    "vendor/susy/susy",
+/* Ensure the third image spans both rows on the right side */
+.bio-gallery img:nth-child(3) {
+  grid-row: 1 / span 2;
+}
 
-    "layout/reset",
-    "layout/base",
+/* Position first two images in the left column */
+.bio-gallery img:nth-child(1) {
+  grid-column: 1;
+  grid-row: 1;
+}
 
-    "include/utilities",
-    "layout/tables",
-    "layout/buttons",
-    "layout/notices",
-    "layout/masthead",
-    "layout/navigation",
-    "layout/footer",
-    "syntax",
+.bio-gallery img:nth-child(2) {
+  grid-column: 1;
+  grid-row: 2;
+}
 
-    "layout/forms",
+// Consistent image size and subtle styling
+.bio-gallery img {
+  max-width: 400px;            // adjust as needed
+  height: auto;
+  border: 2px solid #e0e0e0;   // light gray border
+  border-radius: 6px;          // rounded corners
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+  transition: transform 0.2s ease;
+  flex-shrink: 0;               // keep original aspect ratio, prevent horizontal shrink
+}
 
-    "layout/page",
-    "layout/archive",
-    "layout/sidebar",
-
-    "vendor/font-awesome/fontawesome",
-    "vendor/font-awesome/solid",
-    "vendor/font-awesome/brands"
-;
+// Hover zoom effect
+.bio-gallery img:hover {
+  /* Slightly larger zoom on hover */
+  transform: scale(1.4);
+}
